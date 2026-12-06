@@ -10,13 +10,9 @@
 세종대 포털은 로그인에 실패해도 HTTP 200을 반환합니다.
 기존에는 HTTP 상태 코드로 로그인 성공 여부를 판단했기 때문에, 응답 본문의 `var result` 값을 파싱하고 실패 원인에 따라 예외를 구분하도록 수정했습니다.
 
-수정 전 코드와 현재 코드는 GitHub diff로 바로 비교할 수 있습니다.
-
 - [수정 전 → 현재 비교](https://github.com/2Jin1031/allcll-backend-highlights/compare/bf2e0fdf883769e795be720b712a8c98c783a881...cc857e988a5f0f74e5e15a5f7b8b2b443a61e608?diff=split)
 - [#383 반영](https://github.com/2Jin1031/allcll-backend-highlights/compare/bf2e0fdf883769e795be720b712a8c98c783a881...45a21ec0f0cd67edaad9e69debb8dc70f2ad078c?diff=split): 응답 본문의 결과 코드까지 검사하도록 판정 수정
 - [#430 반영](https://github.com/2Jin1031/allcll-backend-highlights/commit/cc857e988a5f0f74e5e15a5f7b8b2b443a61e608?diff=split): 원인별 오류 코드 분리 및 중복 로그 정리
-
-PR에서 바뀐 부분만 보려면 [pr-383.diff](login/pr-383.diff), [pr-430.diff](login/pr-430.diff)를 보시면 됩니다.
 
 판정 로직을 고치면서 더 이상 실행될 일이 없어진 `ToscAuthService`의 응답 본문 검사도 제거했습니다. 같은 실패로 로그가 두 줄씩 찍히던 부분은 원인을 분류하지 못한 경우에만 본문을 남기도록 했습니다.
 
@@ -36,7 +32,8 @@ PR에서 바뀐 부분만 보려면 [pr-383.diff](login/pr-383.diff), [pr-430.di
 
 하위 호환성을 유지하며 운영 배포를 5번으로 나눴습니다. 되돌릴 수 없는 기존 컬럼 삭제는 마지막 배포에서 진행했습니다.
 
-동기화 코드는 [GraduationDepartmentInfoSync](department/GraduationDepartmentInfoSync_excerpt.java), 변경된 회원 학과 조회 방식은 [UserDepartmentResolver](department/UserDepartmentResolver.java)에서 확인할 수 있습니다.
+- [GraduationDepartmentInfoSync](department/GraduationDepartmentInfoSync_excerpt.java): 학과 행 id를 유지하는 동기화 upsert
+- [UserDepartmentResolver](department/UserDepartmentResolver.java): 학과 마스터 ID로 회원 학과를 조회하는 경로
 
 ### 작업 중 내린 판단
 
