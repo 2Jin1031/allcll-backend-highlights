@@ -13,8 +13,8 @@
 수정 전 코드와 현재 코드는 GitHub diff로 바로 비교할 수 있습니다.
 
 - [수정 전 → 현재 비교](https://github.com/2Jin1031/allcll-backend-highlights/compare/bf2e0fdf883769e795be720b712a8c98c783a881...cc857e988a5f0f74e5e15a5f7b8b2b443a61e608?diff=split)
-- [#383 반영 커밋](https://github.com/2Jin1031/allcll-backend-highlights/commit/45a21ec0f0cd67edaad9e69debb8dc70f2ad078c?diff=split): 응답 본문의 결과 코드까지 검사하도록 판정 수정
-- [#430 반영 커밋](https://github.com/2Jin1031/allcll-backend-highlights/commit/cc857e988a5f0f74e5e15a5f7b8b2b443a61e608?diff=split): 원인별 오류 코드 분리 및 중복 로그 정리
+- [#383 반영](https://github.com/2Jin1031/allcll-backend-highlights/compare/bf2e0fdf883769e795be720b712a8c98c783a881...45a21ec0f0cd67edaad9e69debb8dc70f2ad078c?diff=split): 응답 본문의 결과 코드까지 검사하도록 판정 수정
+- [#430 반영](https://github.com/2Jin1031/allcll-backend-highlights/commit/cc857e988a5f0f74e5e15a5f7b8b2b443a61e608?diff=split): 원인별 오류 코드 분리 및 중복 로그 정리
 
 비교 커밋은 원본 레포의 해당 시점 파일을 순서대로 올린 것이라, 같은 기간에 다른 팀원이 바꾼 커넥션 설정 몇 줄도 함께 보입니다. PR에서 바뀐 부분만 보려면 [pr-383.diff](login/pr-383.diff), [pr-430.diff](login/pr-430.diff)를 보시면 됩니다.
 
