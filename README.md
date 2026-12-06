@@ -10,10 +10,13 @@
 세종대 포털은 로그인에 실패해도 HTTP 200을 반환합니다.
 기존에는 HTTP 상태 코드로 로그인 성공 여부를 판단했기 때문에, 응답 본문의 `var result` 값을 파싱하고 실패 원인에 따라 예외를 구분하도록 수정했습니다.
 
-- [PR #383 변경 사항](login/pr-383.diff): 로그인 성공·실패 판정 수정
-- [PR #430 변경 사항](login/pr-430.diff): 원인별 오류 코드 분리 및 중복 로그 정리
+수정 전 코드와 현재 코드는 GitHub diff로 바로 비교할 수 있습니다.
 
-[수정 전 코드](login/before/)와 [현재 코드](login/after/)를 함께 남겼습니다. `AuthService.java`부터 보시면 됩니다.
+- [수정 전 → 현재 비교](https://github.com/2Jin1031/allcll-backend-highlights/compare/bf2e0fdf883769e795be720b712a8c98c783a881...cc857e988a5f0f74e5e15a5f7b8b2b443a61e608?diff=split)
+- [#383 반영 커밋](https://github.com/2Jin1031/allcll-backend-highlights/commit/45a21ec0f0cd67edaad9e69debb8dc70f2ad078c?diff=split): 응답 본문의 결과 코드까지 검사하도록 판정 수정
+- [#430 반영 커밋](https://github.com/2Jin1031/allcll-backend-highlights/commit/cc857e988a5f0f74e5e15a5f7b8b2b443a61e608?diff=split): 원인별 오류 코드 분리 및 중복 로그 정리
+
+비교 커밋은 원본 레포의 해당 시점 파일을 순서대로 올린 것이라, 같은 기간에 다른 팀원이 바꾼 커넥션 설정 몇 줄도 함께 보입니다. PR에서 바뀐 부분만 보려면 [pr-383.diff](login/pr-383.diff), [pr-430.diff](login/pr-430.diff)를 보시면 됩니다.
 
 판정 로직을 고치면서 더 이상 실행될 일이 없어진 `ToscAuthService`의 응답 본문 검사도 제거했습니다. 같은 실패로 로그가 두 줄씩 찍히던 부분은 원인을 분류하지 못한 경우에만 본문을 남기도록 했습니다.
 
